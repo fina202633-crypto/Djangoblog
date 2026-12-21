@@ -13,3 +13,6 @@ def about(request):
 def post_list(request):
     posts = Post.objects.order_by("-created_at")
     return render(request, "blog/post_list.html", {"posts": posts})
+
+def contact(request):
+    return render(request, "blog/contact.html", {"email": "contact@example.com"})
