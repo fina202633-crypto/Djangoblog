@@ -1,20 +1,17 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Django Blog</title>
-</head>
-<body>
+﻿{% extends "blog/base.html" %}
+
+{% block title %}Posts - DjangoBlog{% endblock %}
+
+{% block content %}
   <h1>Posts</h1>
   {% for post in posts %}
-    <article>
+    <article class="mb-4">
       <h2>{{ post.title }}</h2>
-      <p>{{ post.content }}</p>
-      <small>{{ post.created_at }}</small>
+      <p>{{ post.body }}</p>
+      <small class="text-muted">{{ post.created_at }}</small>
+      <hr>
     </article>
-    <hr>
   {% empty %}
     <p>No posts yet.</p>
   {% endfor %}
-</body>
-</html>
+{% endblock %}
