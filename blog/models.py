@@ -1,5 +1,6 @@
 ﻿from django.db import models
 from django.utils.text import slugify
+from PIL import Image
 
 
 class Category(models.Model):
@@ -23,6 +24,7 @@ class Post(models.Model):
     slug = models.SlugField(unique=True, blank=True)
     content = models.TextField()
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="published")
+    cover_image = models.ImageField(upload_to="post_covers/", blank=True, null=True)
     category = models.ForeignKey(
         Category, on_delete=models.SET_NULL, null=True, blank=True, related_name="posts"
     )
@@ -34,6 +36,12 @@ class Post(models.Model):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
+        if self.cover_image:
+            img_path = self.cover_image.path
+            img = Image.open(img_path)
+            if img.height > 800 or img.width > 800:
+                img.thumbnail((800, 800))
+                img.save(img_path)
 
     def __str__(self):
         return self.title
