@@ -1,10 +1,9 @@
-﻿from django.http import HttpResponse
-from django.shortcuts import render
+﻿from django.shortcuts import render
 from .models import Post
 
 
 def home(request):
-    return HttpResponse("<h1>Welcome to DjangoBlog</h1>")
+    return render(request, "blog/home.html")
 
 
 def about(request):
