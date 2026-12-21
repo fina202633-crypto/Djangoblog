@@ -1,2 +1,8 @@
-﻿<h1>Welcome to DjangoBlog</h1>
-<p>This is a Django template. Variables use double curly braces.</p>
+﻿{% extends "blog/base.html" %}
+
+{% block title %}Home - DjangoBlog{% endblock %}
+
+{% block content %}
+  <h1>Welcome to DjangoBlog</h1>
+  <p>This is a Django template. Variables use double curly braces.</p>
+{% endblock %}
